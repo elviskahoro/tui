@@ -205,6 +205,17 @@ def _define_flag(mut fs: FlagSet, fl: CaseFlag) raises:
     elif fl.kind == "ipMask":
         _ = fs.add[KIPMask](fl.name, KIPMask.zero(), fl.usage, fl.short)
         _apply_default(fs, fl)
+    elif fl.kind == "custom_bool":
+        _ = fs.custom(
+            fl.name,
+            fl.default,
+            fl.usage,
+            fl.short,
+            List[String](),
+            True,
+            "",
+            "custom-bool",
+        )
     elif fl.kind == "tristate":
         var allowed: List[String] = ["true", "false", "maybe"]
         _ = fs.custom(

@@ -20312,6 +20312,61 @@ def w59_parse_cases() -> List[ParseCase]:
     )
     out.append(
         ParseCase(
+            "parse/misc/custom_bool_value.json",
+            "custom_bool_value",
+            SetSpec("test", True, True, "error", "identity", 0),
+            [
+                CaseFlag(
+                    "custom_bool",
+                    "cb",
+                    "c",
+                    "false",
+                    "cb usage",
+                    "",
+                    False,
+                    False,
+                    "",
+                    "",
+                ),
+                CaseFlag(
+                    "bool", "x", "x", "false", "x usage", "", False, False, "", ""
+                ),
+            ],
+            [],
+            [],
+            ["-c", "word", "--cb=false", "-cx"],
+            "",
+            ErrorExpect(
+                "",
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+                "",
+                False,
+            ),
+            False,
+            "",
+            ["word"],
+            -1,
+            2,
+            [
+                FlagExpect("cb", "true", "false", "true", True),
+                FlagExpect("x", "true", "false", "true", True),
+            ],
+            [],
+        )
+    )
+    out.append(
+        ParseCase(
             "parse/misc/deprecated_normalized_alias_typed.json",
             "deprecated_normalized_alias_typed",
             SetSpec("test", True, True, "error", "alias_old_valid", 0),
@@ -36647,7 +36702,10 @@ def w59_cases_for(req: String) -> List[ParseCase]:
                 out.append(c.copy())
     if req == "FLG-163":
         for c in all:
-            if c.source == "parse/upstream/tristate_short_extra_argument.json":
+            if (
+                c.source == "parse/misc/custom_bool_value.json"
+                or c.source == "parse/upstream/tristate_short_extra_argument.json"
+            ):
                 out.append(c.copy())
     if req == "FLG-164":
         for c in all:
